@@ -124,6 +124,7 @@ export const CATEGORIES = [
   "Security & Cleaning",
   "Construction & Skilled",
   "Farming & Agriculture",
+  "Government",
   "Online",
   "Professional",
 ] as const;

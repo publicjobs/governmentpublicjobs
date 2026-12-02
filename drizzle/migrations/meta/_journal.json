@@ -22,6 +22,13 @@
       "when": 1795304223829,
       "tag": "0002_user_job_posts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796172734572,
+      "tag": "0003_seed_government_jobs",
+      "breakpoints": true
     }
   ]
 }

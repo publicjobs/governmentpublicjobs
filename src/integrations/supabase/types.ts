@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cover_note?: string | null
           created_at?: string
@@ -80,6 +81,7 @@ export type Database = {
           sub_county: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           county: string
@@ -148,6 +150,7 @@ export type Database = {
           sub_county: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allow_contact?: boolean
           county?: string | null
@@ -198,6 +201,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -223,7 +227,7 @@ export type Database = {
         Returns: boolean
       }
       my_referrals: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           county: string
           first_name: string

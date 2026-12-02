@@ -39,3 +39,5 @@ use the editor.
 - Referrals are free: profiles hold `referral_code`/`referred_by`, set by the signup trigger; referrers read their list only via the `my_referrals()` RPC — never expose referred users' contact details.
 - User-posted jobs insert as `review_status='pending'`, `is_active=false` (enforced by RLS) and only admins publish them — keeps unvetted listings off job seekers' dashboards.
 - Passwords are only ever handled by auth (hashed); forgotten passwords use the email reset flow at `/reset-password` — never store or display readable passwords.
+- The site is free: no joining fees or subscriptions; sample listings are disclosed on `/terms` and in their descriptions — charging for partly fictional jobs would defraud job seekers.
+- Dashboard job order comes from `liveOrder()` in `src/lib/shuffle.ts` (fresh jobs first, rest reshuffled every 3 hours) — feels live without fake data churn.

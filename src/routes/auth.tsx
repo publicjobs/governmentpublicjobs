@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -357,7 +357,8 @@ function AuthPage() {
                     {loading ? <Loader2 className="animate-spin" /> : null} Create account & see jobs
                   </Button>
                   <p className="text-center text-xs text-muted-foreground">
-                    Public Jobs Kenya will never ask you to pay to apply for a job.
+                    Public Jobs Kenya will never ask you to pay to apply for a job. By creating an account you agree to our{" "}
+                    <Link to="/terms" className="font-medium text-primary underline">Terms &amp; Conditions</Link>.
                   </p>
                 </form>
               )}

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { MapPin, Search, Laptop, GraduationCap, HandHeart, Wallet, UserPlus, ArrowRight } from "lucide-react";
+import { MapPin, Search, Laptop, GraduationCap, HandHeart, Wallet, UserPlus, ArrowRight, Landmark } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { JobCard } from "@/components/app/JobCard";
@@ -9,6 +9,7 @@ import { CATEGORIES, jobsQuery, meQuery, myApplicationsQuery, myReferralsQuery, 
 import { COUNTIES } from "@/lib/kenya";
 import { formatKsh } from "@/lib/pay";
 import { cn } from "@/lib/utils";
+import { liveOrder } from "@/lib/shuffle";
 
 type Search = { county?: string | undefined; cat?: string | undefined };
 
@@ -54,7 +55,8 @@ function Dashboard() {
   const homeCounty = me.profile?.county ?? "Nairobi";
   const county = search.county ?? homeCounty;
   const isHome = county === homeCounty;
-  const { data: jobs } = useSuspenseQuery(jobsQuery(county));
+  const { data: rawJobs } = useSuspenseQuery(jobsQuery(county));
+  const jobs = useMemo(() => liveOrder(rawJobs), [rawJobs]);
   const { data: apps } = useSuspenseQuery(myApplicationsQuery);
   const { data: referrals } = useSuspenseQuery(myReferralsQuery);
   const newToday = jobs.filter((j) => Date.now() - new Date(j.created_at).getTime() < 86_400_000).length;
@@ -75,7 +77,8 @@ function Dashboard() {
     });
   }, [jobs, q, cat, isHome, sub]);
 
-  const local = jobs.filter((j) => !j.is_online);
+  const local = jobs.filter((j) => !j.is_online && j.category !== "Government");
+  const govt = jobs.filter((j) => j.category === "Government");
   const nearCount = isHome ? local.filter((j) => j.sub_county === sub).length : 0;
   const onlineCount = jobs.filter((j) => j.is_online).length;
   const noQualCount = jobs.filter((j) => !j.qualification_required).length;
@@ -91,6 +94,7 @@ function Dashboard() {
             subtitle: "Casual, full-time and part-time work, many need no papers",
             jobs: local.filter((j) => j.category !== "Professional" && (!isHome || j.sub_county !== sub)),
           },
+          { title: "Government jobs & recruitment", subtitle: `Police, KDF, prisons, KWS, NYS, TSC and county roles in ${county}. Official recruitment is always free.`, jobs: govt },
           { title: "Online jobs", subtitle: "Work from home anywhere in Kenya", jobs: jobs.filter((j) => j.is_online) },
           { title: "Professional jobs", subtitle: `Roles for certificate, diploma and degree holders in ${county}`, jobs: local.filter((j) => j.category === "Professional") },
         ]
@@ -166,6 +170,7 @@ function Dashboard() {
               )}
             >
               {f.key === "Online" ? <Laptop className="mr-1 inline size-3.5" /> : null}
+              {f.key === "Government" ? <Landmark className="mr-1 inline size-3.5" /> : null}
               {f.key === "Professional" ? <GraduationCap className="mr-1 inline size-3.5" /> : null}
               {f.label}
             </button>
